@@ -7,7 +7,7 @@ type CheckoutCartPreviewProps = {
 
 export function CheckoutCartPreview({ items }: CheckoutCartPreviewProps) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" suppressHydrationWarning>
       {items.map((item) => {
         const price = item.discountPrice ?? item.price;
         return (

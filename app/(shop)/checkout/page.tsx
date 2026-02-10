@@ -179,7 +179,9 @@ export default function CheckoutPage() {
           <section className="space-y-4 rounded-3xl border bg-card p-6">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold">Cart review</h2>
-              <Badge variant="secondary">{items.length} items</Badge>
+              <Badge variant="secondary">
+                <span suppressHydrationWarning>{items.length}</span> items
+              </Badge>
             </div>
             <CheckoutCartPreview items={items} />
           </section>
