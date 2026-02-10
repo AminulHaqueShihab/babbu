@@ -5,6 +5,9 @@ export type Product = {
   ageRange: string;
   price: number;
   imageUrl: string;
+  images?: string[];
   tags: string[];
+  colors?: string[];
+  discountPercent?: number;
   badge?: string;
 };

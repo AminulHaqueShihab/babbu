@@ -9,7 +9,13 @@ export const featuredProducts: Product[] = [
     price: 2890,
     imageUrl:
       "https://images.pexels.com/photos/3933021/pexels-photo-3933021.jpeg",
+    images: [
+      "https://images.pexels.com/photos/3933021/pexels-photo-3933021.jpeg",
+      "https://images.pexels.com/photos/32432130/pexels-photo-32432130.jpeg",
+    ],
     tags: ["Playhouse", "Indoor"],
+    colors: ["#FDE2F3", "#FFE9B1", "#CDE7FF"],
+    discountPercent: 15,
     badge: "Best Seller",
   },
   {
@@ -20,7 +26,12 @@ export const featuredProducts: Product[] = [
     price: 1290,
     imageUrl:
       "https://images.pexels.com/photos/3662667/pexels-photo-3662667.jpeg",
+    images: [
+      "https://images.pexels.com/photos/3662667/pexels-photo-3662667.jpeg",
+      "https://images.pexels.com/photos/3933021/pexels-photo-3933021.jpeg",
+    ],
     tags: ["Educational", "STEM"],
+    colors: ["#FFD6A5", "#BDE0FE", "#CFF5D2"],
   },
   {
     id: "soft-plush-bundle",
@@ -30,7 +41,12 @@ export const featuredProducts: Product[] = [
     price: 1590,
     imageUrl:
       "https://images.pexels.com/photos/3932937/pexels-photo-3932937.jpeg",
+    images: [
+      "https://images.pexels.com/photos/3932937/pexels-photo-3932937.jpeg",
+      "https://images.pexels.com/photos/3933021/pexels-photo-3933021.jpeg",
+    ],
     tags: ["Baby", "Gift"],
+    colors: ["#FBCFE8", "#C7D2FE"],
     badge: "New",
   },
   {
@@ -41,7 +57,12 @@ export const featuredProducts: Product[] = [
     price: 990,
     imageUrl:
       "https://images.pexels.com/photos/1153895/pexels-photo-1153895.jpeg",
+    images: [
+      "https://images.pexels.com/photos/1153895/pexels-photo-1153895.jpeg",
+      "https://images.pexels.com/photos/159579/crayons-coloring-book-coloring-book-159579.jpeg",
+    ],
     tags: ["Art", "Craft"],
+    colors: ["#FDE68A", "#FCA5A5", "#A7F3D0", "#BFDBFE"],
   },
   {
     id: "balance-bike",
@@ -51,7 +72,13 @@ export const featuredProducts: Product[] = [
     price: 4590,
     imageUrl:
       "https://images.pexels.com/photos/276517/pexels-photo-276517.jpeg",
+    images: [
+      "https://images.pexels.com/photos/276517/pexels-photo-276517.jpeg",
+      "https://images.pexels.com/photos/386025/pexels-photo-386025.jpeg",
+    ],
     tags: ["Outdoor", "Active"],
+    colors: ["#F97316", "#0EA5E9", "#22C55E"],
+    discountPercent: 10,
   },
   {
     id: "learning-puzzle",
@@ -61,6 +88,11 @@ export const featuredProducts: Product[] = [
     price: 790,
     imageUrl:
       "https://images.pexels.com/photos/3662668/pexels-photo-3662668.jpeg",
+    images: [
+      "https://images.pexels.com/photos/3662668/pexels-photo-3662668.jpeg",
+      "https://images.pexels.com/photos/3662667/pexels-photo-3662667.jpeg",
+    ],
     tags: ["Puzzle", "Learning"],
+    colors: ["#FBBF24", "#60A5FA", "#F87171"],
   },
 ];

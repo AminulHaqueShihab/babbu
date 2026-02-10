@@ -16,7 +16,7 @@ export default function HomePage() {
             Click a category to jump straight into the shop filters.
           </p>
         </div>
-        <div className="grid grid-cols-2 place-items-center gap-6 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mx-auto flex w-full max-w-5xl flex-wrap justify-center gap-6">
           {categories.map((category) => (
             <CategoryCard
               key={category.name}
