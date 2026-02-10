@@ -9,9 +9,10 @@ type ProductCardProps = {
 };
 
 export function ProductCard({ product }: ProductCardProps) {
-  const hasDiscount = typeof product.discountPercent === "number";
+  const discountPercent = product.discountPercent ?? 0;
+  const hasDiscount = discountPercent > 0;
   const discountedPrice = hasDiscount
-    ? Math.round(product.price * (1 - product.discountPercent / 100))
+    ? Math.round(product.price * (1 - discountPercent / 100))
     : product.price;
 
   return (

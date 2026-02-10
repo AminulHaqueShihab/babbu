@@ -7,6 +7,7 @@ export type Product = {
   imageUrl: string;
   images?: string[];
   tags: string[];
+  categorySlug: string;
   colors?: string[];
   discountPercent?: number;
   badge?: string;

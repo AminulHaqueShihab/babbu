@@ -1,35 +1,29 @@
-import { ProductCard } from "@/app/(shop)/_components";
-import { featuredProducts } from "@/lib/constants";
+import { Suspense } from "react";
+import { ShopClient } from "@/app/(shop)/shop/shop-client";
 
 export default function ShopPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-6">
-      <section className="space-y-8">
-        <header className="space-y-4">
-          <h1 className="text-3xl font-semibold tracking-tight">Shop</h1>
-          <p className="text-muted-foreground">
-            Browse playful collections, curated for every age and adventure.
-          </p>
-          <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
-            {["Playhouses", "Educational", "Baby", "Outdoor", "Gifts"].map(
-              (label) => (
-                <span
-                  key={label}
-                  className="rounded-full bg-muted px-3 py-1"
-                >
-                  {label}
-                </span>
-              ),
-            )}
-          </div>
-        </header>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
+    <div className="mx-auto w-full px-12 py-6">
+      <Suspense
+        fallback={
+          <section className="space-y-8">
+            <div className="h-24 rounded-3xl border bg-muted/40" />
+            <div className="grid gap-8 lg:grid-cols-[240px_1fr]">
+              <div className="h-72 rounded-3xl border bg-muted/40" />
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {Array.from({ length: 6 }).map((_, index) => (
+                  <div
+                    key={`fallback-${index}`}
+                    className="h-64 rounded-3xl border bg-muted/40"
+                  />
+                ))}
+              </div>
+            </div>
+          </section>
+        }
+      >
+        <ShopClient />
+      </Suspense>
     </div>
   );
 }

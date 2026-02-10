@@ -14,6 +14,7 @@ export const featuredProducts: Product[] = [
       "https://images.pexels.com/photos/32432130/pexels-photo-32432130.jpeg",
     ],
     tags: ["Playhouse", "Indoor"],
+    categorySlug: "playhouses",
     colors: ["#FDE2F3", "#FFE9B1", "#CDE7FF"],
     discountPercent: 15,
     badge: "Best Seller",
@@ -31,6 +32,7 @@ export const featuredProducts: Product[] = [
       "https://images.pexels.com/photos/3933021/pexels-photo-3933021.jpeg",
     ],
     tags: ["Educational", "STEM"],
+    categorySlug: "educational",
     colors: ["#FFD6A5", "#BDE0FE", "#CFF5D2"],
   },
   {
@@ -46,6 +48,7 @@ export const featuredProducts: Product[] = [
       "https://images.pexels.com/photos/3933021/pexels-photo-3933021.jpeg",
     ],
     tags: ["Baby", "Gift"],
+    categorySlug: "baby",
     colors: ["#FBCFE8", "#C7D2FE"],
     badge: "New",
   },
@@ -62,6 +65,7 @@ export const featuredProducts: Product[] = [
       "https://images.pexels.com/photos/159579/crayons-coloring-book-coloring-book-159579.jpeg",
     ],
     tags: ["Art", "Craft"],
+    categorySlug: "arts-crafts",
     colors: ["#FDE68A", "#FCA5A5", "#A7F3D0", "#BFDBFE"],
   },
   {
@@ -77,6 +81,7 @@ export const featuredProducts: Product[] = [
       "https://images.pexels.com/photos/386025/pexels-photo-386025.jpeg",
     ],
     tags: ["Outdoor", "Active"],
+    categorySlug: "outdoor",
     colors: ["#F97316", "#0EA5E9", "#22C55E"],
     discountPercent: 10,
   },
@@ -93,6 +98,7 @@ export const featuredProducts: Product[] = [
       "https://images.pexels.com/photos/3662667/pexels-photo-3662667.jpeg",
     ],
     tags: ["Puzzle", "Learning"],
+    categorySlug: "educational",
     colors: ["#FBBF24", "#60A5FA", "#F87171"],
   },
 ];
