@@ -15,7 +15,7 @@ export const featuredProducts: Product[] = [
     ],
     tags: ["Playhouse", "Indoor"],
     categorySlug: "playhouses",
-    colors: ["#FDE2F3", "#FFE9B1", "#CDE7FF"],
+    colors: ["pink", "yellow", "blue"],
     discountPercent: 15,
     badge: "Best Seller",
   },
@@ -33,7 +33,7 @@ export const featuredProducts: Product[] = [
     ],
     tags: ["Educational", "STEM"],
     categorySlug: "educational",
-    colors: ["#FFD6A5", "#BDE0FE", "#CFF5D2"],
+    colors: ["orange", "blue", "green"],
   },
   {
     id: "soft-plush-bundle",
@@ -49,7 +49,7 @@ export const featuredProducts: Product[] = [
     ],
     tags: ["Baby", "Gift"],
     categorySlug: "baby",
-    colors: ["#FBCFE8", "#C7D2FE"],
+    colors: ["pink", "purple"],
     badge: "New",
   },
   {
@@ -66,7 +66,7 @@ export const featuredProducts: Product[] = [
     ],
     tags: ["Art", "Craft"],
     categorySlug: "arts-crafts",
-    colors: ["#FDE68A", "#FCA5A5", "#A7F3D0", "#BFDBFE"],
+    colors: ["yellow", "red", "green", "blue"],
   },
   {
     id: "balance-bike",
@@ -82,7 +82,7 @@ export const featuredProducts: Product[] = [
     ],
     tags: ["Outdoor", "Active"],
     categorySlug: "outdoor",
-    colors: ["#F97316", "#0EA5E9", "#22C55E"],
+    colors: ["orange", "blue", "green"],
     discountPercent: 10,
   },
   {
@@ -99,6 +99,6 @@ export const featuredProducts: Product[] = [
     ],
     tags: ["Puzzle", "Learning"],
     categorySlug: "educational",
-    colors: ["#FBBF24", "#60A5FA", "#F87171"],
+    colors: ["yellow", "blue", "red"],
   },
 ];
