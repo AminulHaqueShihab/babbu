@@ -1,7 +1,10 @@
 "use client";
 
-import { Heart } from "lucide-react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { WishlistButton } from "@/app/(shop)/_components/wishlist/wishlist-button";
+import { useAppDispatch } from "@/lib/hooks";
+import { addToCart } from "@/lib/store/cart-slice";
 import type { Product } from "@/lib/types";
 
 type ProductCardProps = {
@@ -9,11 +12,22 @@ type ProductCardProps = {
 };
 
 export function ProductCard({ product }: ProductCardProps) {
+  const dispatch = useAppDispatch();
   const discountPercent = product.discountPercent ?? 0;
-  const hasDiscount = discountPercent > 0;
-  const discountedPrice = hasDiscount
-    ? Math.round(product.price * (1 - discountPercent / 100))
-    : product.price;
+  const hasDiscountPrice =
+    typeof product.discountPrice === "number" &&
+    product.discountPrice < product.price;
+  const hasDiscount = hasDiscountPrice || discountPercent > 0;
+  const discountedPrice = hasDiscountPrice
+    ? product.discountPrice!
+    : discountPercent > 0
+      ? Math.round(product.price * (1 - discountPercent / 100))
+      : product.price;
+  const discountLabel = hasDiscountPrice
+    ? "Sale"
+    : discountPercent > 0
+      ? `${discountPercent}% OFF`
+      : "";
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border bg-card shadow-sm transition-transform duration-200 hover:-translate-y-1">
@@ -21,7 +35,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="absolute left-4 top-4 z-10 flex flex-col gap-2">
           {hasDiscount ? (
             <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
-              {product.discountPercent}% OFF
+              {discountLabel}
             </span>
           ) : null}
           {product.badge ? (
@@ -30,27 +44,32 @@ export function ProductCard({ product }: ProductCardProps) {
             </span>
           ) : null}
         </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="absolute right-3 top-3 z-10 rounded-full bg-background/80 text-foreground shadow-sm backdrop-blur hover:bg-background"
-          aria-label="Add to wishlist"
+        <div className="absolute right-3 top-3 z-10">
+          <WishlistButton
+            productId={product.id}
+            className="rounded-full bg-background/80 text-foreground shadow-sm backdrop-blur hover:bg-background"
+          />
+        </div>
+        <Link
+          href={`/product/${product.id}`}
+          className="block aspect-4/3 w-full overflow-hidden bg-muted"
         >
-          <Heart className="h-4 w-4" />
-        </Button>
-        <div className="aspect-4/3 w-full overflow-hidden bg-muted">
           <img
             src={product.imageUrl}
             alt={product.name}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
             loading="lazy"
           />
-        </div>
+        </Link>
       </div>
 
       <div className="flex flex-1 flex-col gap-4 p-5">
         <div className="space-y-2">
-          <h3 className="text-lg font-semibold text-foreground">{product.name}</h3>
+          <Link href={`/product/${product.id}`} className="block">
+            <h3 className="text-lg font-semibold text-foreground">
+              {product.name}
+            </h3>
+          </Link>
           <p className="text-sm text-muted-foreground">{product.description}</p>
         </div>
 
@@ -109,10 +128,27 @@ export function ProductCard({ product }: ProductCardProps) {
             ) : null}
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" className="rounded-full">
-              View
+            <Button
+              variant="outline"
+              size="sm"
+              className="rounded-full"
+              asChild
+            >
+              <Link href={`/product/${product.id}`}>View</Link>
             </Button>
-            <Button size="sm" className="rounded-full">
+            <Button
+              size="sm"
+              className="rounded-full"
+              onClick={() =>
+                dispatch(
+                  addToCart({
+                    product,
+                    quantity: 1,
+                    color: product.colors?.[0],
+                  }),
+                )
+              }
+            >
               Add to cart
             </Button>
           </div>

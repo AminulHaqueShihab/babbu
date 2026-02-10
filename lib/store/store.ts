@@ -1,11 +1,14 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { api } from "@/lib/store/api";
+import { cartReducer, type CartState } from "@/lib/store/cart-slice";
 
-export const makeStore = () =>
+export const makeStore = (preloadedState?: { cart?: CartState }) =>
   configureStore({
     reducer: {
       [api.reducerPath]: api.reducer,
+      cart: cartReducer,
     },
+    preloadedState,
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware().concat(api.middleware),
   });

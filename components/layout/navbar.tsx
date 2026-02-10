@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Menu } from "lucide-react";
+import { Menu, ShoppingBag } from "lucide-react";
 import { ThemeToggle } from "@/components/common";
 import { Button } from "@/components/ui/button";
+import { useAppSelector } from "@/lib/hooks";
 import {
   Sheet,
   SheetContent,
@@ -24,6 +25,7 @@ const navLinks = [
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const totalQuantity = useAppSelector((state) => state.cart.totalQuantity);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,18 +36,12 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const brandTextClass = isScrolled
-		? 'text-primary-foreground'
-		: 'text-primary-foreground';
-  const subTextClass = isScrolled
-    ? "text-primary-foreground"
-    : "text-primary-foreground";
-  const linkTextClass = isScrolled
-    ? "text-primary-foreground/80 hover:text-primary-foreground"
-    : "text-primary-foreground/80 hover:text-primary-foreground";
-  const ctaClass = isScrolled
-    ? "bg-primary-foreground text-primary hover:bg-primary-foreground/90"
-    : "bg-primary-foreground text-primary hover:bg-primary-foreground/90";
+  const brandTextClass = "text-primary-foreground";
+  const subTextClass = "text-primary-foreground/80";
+  const linkTextClass =
+    "text-primary-foreground/80 hover:text-primary-foreground";
+  const ctaClass =
+    "bg-primary-foreground text-primary hover:bg-primary-foreground/90";
 
   return (
     <header
@@ -79,11 +75,31 @@ export function Navbar() {
             </motion.div>
           ))}
           <ThemeToggle />
+          <Link href="/cart" className="relative">
+            <Button variant="ghost" size="icon" className="rounded-full">
+              <ShoppingBag className="h-5 w-5" />
+            </Button>
+            {totalQuantity > 0 ? (
+              <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary-foreground px-1 text-[10px] font-semibold text-primary">
+                {totalQuantity}
+              </span>
+            ) : null}
+          </Link>
           <Button className={`rounded-full ${ctaClass}`}>Shop Now</Button>
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
           <ThemeToggle />
+          <Link href="/cart" className="relative">
+            <Button variant="ghost" size="icon" className="rounded-full">
+              <ShoppingBag className="h-5 w-5" />
+            </Button>
+            {totalQuantity > 0 ? (
+              <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary-foreground px-1 text-[10px] font-semibold text-primary">
+                {totalQuantity}
+              </span>
+            ) : null}
+          </Link>
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" aria-label="Open menu">

@@ -1,14 +1,22 @@
 export type Product = {
   id: string;
   name: string;
+  slug: string;
   description: string;
   ageRange: string;
   price: number;
+  discountPrice?: number;
   imageUrl: string;
   images?: string[];
   tags: string[];
   categorySlug: string;
+  category?: string;
   colors?: string[];
   discountPercent?: number;
+  stock?: number;
+  ratings?: number;
+  reviewCount?: number;
+  isFeatured?: boolean;
+  createdAt?: string;
   badge?: string;
 };

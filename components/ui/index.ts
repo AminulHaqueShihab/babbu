@@ -5,3 +5,4 @@ export * from "./checkbox";
 export * from "./slider";
 export * from "./badge";
 export * from "./select";
+export * from "./tabs";
