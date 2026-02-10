@@ -79,6 +79,13 @@ export const api = createApi({
       },
       invalidatesTags: ["Wishlist"],
     }),
+    placeOrder: builder.mutation<{ orderId: string }, PlaceOrderPayload>({
+      query: (body) => ({
+        url: "/orders",
+        method: "POST",
+        body,
+      }),
+    }),
   }),
 });
 
@@ -87,4 +94,27 @@ export const {
   useGetWishlistQuery,
   useAddWishlistMutation,
   useRemoveWishlistMutation,
+  usePlaceOrderMutation,
 } = api;
+
+export type PlaceOrderPayload = {
+  items: {
+    productId: string;
+    name: string;
+    image: string;
+    color?: string;
+    quantity: number;
+    price: number;
+  }[];
+  shippingAddress: {
+    name: string;
+    phone: string;
+    email?: string;
+    address: string;
+    city: string;
+    postalCode: string;
+    notes?: string;
+  };
+  paymentMethod: "COD" | "BKASH_MANUAL";
+  transactionId?: string;
+};

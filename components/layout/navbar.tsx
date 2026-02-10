@@ -36,6 +36,7 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+
   const brandTextClass = "text-primary-foreground";
   const subTextClass = "text-primary-foreground/80";
   const linkTextClass =
@@ -79,11 +80,14 @@ export function Navbar() {
             <Button variant="ghost" size="icon" className="rounded-full">
               <ShoppingBag className="h-5 w-5" />
             </Button>
-            {totalQuantity > 0 ? (
-              <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary-foreground px-1 text-[10px] font-semibold text-primary">
-                {totalQuantity}
-              </span>
-            ) : null}
+            <span
+              suppressHydrationWarning
+              className={`absolute -right-1 -top-1 min-w-[20px] items-center justify-center rounded-full bg-primary-foreground px-1 text-[10px] font-semibold text-primary ${
+                totalQuantity > 0 ? "inline-flex h-5" : "hidden"
+              }`}
+            >
+              {totalQuantity}
+            </span>
           </Link>
           <Button className={`rounded-full ${ctaClass}`}>Shop Now</Button>
         </nav>
@@ -94,11 +98,14 @@ export function Navbar() {
             <Button variant="ghost" size="icon" className="rounded-full">
               <ShoppingBag className="h-5 w-5" />
             </Button>
-            {totalQuantity > 0 ? (
-              <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary-foreground px-1 text-[10px] font-semibold text-primary">
-                {totalQuantity}
-              </span>
-            ) : null}
+            <span
+              suppressHydrationWarning
+              className={`absolute -right-1 -top-1 min-w-[20px] items-center justify-center rounded-full bg-primary-foreground px-1 text-[10px] font-semibold text-primary ${
+                totalQuantity > 0 ? "inline-flex h-5" : "hidden"
+              }`}
+            >
+              {totalQuantity}
+            </span>
           </Link>
           <Sheet>
             <SheetTrigger asChild>

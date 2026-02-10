@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 type CartSummaryProps = {
@@ -27,7 +28,9 @@ export function CartSummary({ totalQuantity, totalPrice }: CartSummaryProps) {
         <span>Total</span>
         <span>৳{totalPrice.toLocaleString("en-BD")}</span>
       </div>
-      <Button className="w-full rounded-full">Checkout</Button>
+      <Button className="w-full rounded-full" asChild>
+        <Link href="/checkout">Checkout</Link>
+      </Button>
     </div>
   );
 }
